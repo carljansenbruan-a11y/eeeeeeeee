@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>for my babeeee</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(#f3e8ff, #ffffff);
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1 {
+      color: #a855f7;
+      font-size: 6vw;
+      margin-top: 20px;
+    }
+
+    #characters {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    #characters img {
+      width: 32vw;
+      max-width: 150px;
+      cursor: pointer;
+      animation: float 2.5s infinite ease-in-out;
+      touch-action: manipulation;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    #message {
+      font-size: 4.5vw;
+      color: #5b21b6;
+      margin: 15px;
+      min-height: 50px;
+      padding: 0 10px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .buttons button {
+      flex: 1 1 40%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #e9d5ff;
+      font-size: 4vw;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .buttons button:active {
+      background: #d8b4fe;
+    }
+
+    h2 {
+      font-size: 5vw;
+      color: #9333ea;
+    }
+
+    #gameArea {
+      position: relative;
+      height: 40vh;
+      border-top: 2px dashed #d8b4fe;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 6vw;
+      cursor: pointer;
+      user-select: none;
+      color: #a855f7;
+    }
+
+    #score {
+      margin: 10px;
+      font-size: 4.5vw;
+      color: #6b21a8;
+    }
+
+    /* popup */
+    #popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #popupContent {
+      background: #f3e8ff;
+      padding: 20px;
+      border-radius: 15px;
+      width: 80%;
+      max-width: 300px;
+    }
+
+    #popupContent button {
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #a855f7;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>HIII BEBEEEE</h1>
+
+  <div id="characters">
+    <img src="dudu.gif" onclick="dudu()">
+    <img src="bubu.gif" onclick="bubu()">
+  </div>
+
+  <div id="message">tap dudu or bubu hihi</div>
+
+  <div class="buttons">
+    <button onclick="mood('sad')">i’m sad</button>
+    <button onclick="mood('tired')">i’m tired</button>
+    <button onclick="mood('overwhelmed')">i’m overwhelmed</button>
+  </div>
+
+  <h2>catch mo yung hearts babeeee</h2>
+  <div id="gameArea"></div>
+  <div id="score">score: 0</div>
+
+  <!-- POPUP -->
+  <div id="popup">
+    <div id="popupContent">
+      <p id="popupText"></p>
+      <button onclick="closePopup()">ok ♡</button>
+    </div>
+  </div>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+<script>
+  let score = 0;
+  let reward10Shown = false;
+  let reward25Shown = false;
+  let musicUnlocked = false;
+
+  function unlockMusic() {
+    if (musicUnlocked) return;
+    const music = document.getElementById("bgMusic");
+    music.play().then(() => {
+      music.pause();
+      music.currentTime = 0;
+      musicUnlocked = true;
+    }).catch(() => {});
+  }
+
+  document.addEventListener("click", unlockMusic, { once: true });
+  document.addEventListener("touchstart", unlockMusic, { once: true });
+
+  function dudu() {
+    setMessage("Dudu is super proud of you :DD");
+  }
+
+  function bubu() {
+    setMessage("Bubu feels very grateful for your existence :p");
+  }
+
+  function mood(type) {
+    if (type === 'sad') setMessage("it okie to feel sad bebe, i'm here for you.");
+    if (type === 'tired') setMessage("rest is always okay. you've done enough ♡");
+    if (type === 'overwhelmed') setMessage("one step at a time, babe—breathe.");
+  }
+
+  function setMessage(text) {
+    document.getElementById("message").innerText = text;
+  }
+
+  function showPopup(text) {
+    document.getElementById("popupText").innerText = text;
+    document.getElementById("popup").style.display = "flex";
+  }
+
+  function closePopup() {
+    document.getElementById("popup").style.display = "none";
+  }
+
+  function spawnHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "♡";
+
+    heart.style.left = Math.random() * 90 + "%";
+    heart.style.top = "0px";
+
+    const gameArea = document.getElementById("gameArea");
+    gameArea.appendChild(heart);
+
+    let fall = setInterval(() => {
+      heart.style.top = (heart.offsetTop + 4) + "px";
+
+      if (heart.offsetTop > gameArea.clientHeight) {
+        heart.remove();
+        clearInterval(fall);
+      }
+    }, 20);
+
+    function collect() {
+      score++;
+      document.getElementById("score").innerText = "score: " + score;
+
+      // 💜 10 points
+      if (score >= 10 && !reward10Shown) {
+        reward10Shown = true;
+        showPopup("you’re doing amazing babe, keep going!");
+      }
+
+      // 💖 25 points + music
+      if (score >= 25 && !reward25Shown) {
+        reward25Shown = true;
+        showPopup("i love you. always and endlessly.");
+
+        const music = document.getElementById("bgMusic");
+        music.volume = 0;
+        music.play().catch(()=>{});
+
+        let v = 0;
+        let fade = setInterval(() => {
+          if (v < 0.6) {
+            v += 0.05;
+            music.volume = v;
+          } else {
+            clearInterval(fade);
+          }
+        }, 200);
+      }
+
+      heart.remove();
+      clearInterval(fall);
+    }
+
+    heart.addEventListener("click", collect);
+    heart.addEventListener("touchstart", collect);
+  }
+
+  setInterval(spawnHeart, 900);
+</script>
+
+</body>
+</html>
